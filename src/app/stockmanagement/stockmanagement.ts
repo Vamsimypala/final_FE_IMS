@@ -26,12 +26,6 @@ export class Stockmanagement implements OnInit {
  
   ngOnInit() {
     console.log('Stock Management component initialized');
-   
-    // Set JWT token for testing
-    const testToken = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJWYW1zaXlwYWxhIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU3OTk2NTI3LCJleHAiOjE3NTgwMzI1Mjd9.4G0uBU9h3Xu5fSdxAifeYZGtOxxZF1yJ1e6UjkqAOvA';
-    localStorage.setItem('authToken', testToken);
-    console.log('JWT token set in localStorage for testing');
-   
     this.loadLowStockItems();
   }
  

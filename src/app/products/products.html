@@ -1,10 +1,18 @@
 <app-role-nav></app-role-nav>
 
-<div class="container py-5">
-  <h1 class="text-center mb-5">Product List</h1>
+<div class="container py-5 animate__animated animate__fadeIn">
+  <div class="card shadow-sm mb-4 animate__animated animate__fadeInDown">
+    <div class="card-header gradient-primary text-white">
+      <div class="d-flex flex-column align-items-center text-center">
+        <h4 class="m-0 d-inline-flex align-items-center gap-2"><i class="bi bi-box2-heart"></i> Product List</h4>
+        <small class="text-white-50">Manage and browse all products</small>
+      </div>
+    </div>
+  </div>
 
   <div class="text-center mb-4" *ngIf="isAdmin()">
-    <button class="btn btn-primary rounded-pill shadow" (click)="showAddProductForm.set(true)">
+    <button class="btn btn-primary rounded-pill shadow d-inline-flex align-items-center gap-2" (click)="showAddProductForm.set(true)">
+      <i class="bi bi-plus-circle"></i>
       Add New Product
     </button>
   </div>
@@ -12,9 +20,9 @@
   <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
     @for (product of products(); track product.productID) {
       <div class="col">
-        <div class="card h-100 shadow-sm">
+        <div class="card h-100 shadow-sm animate__animated animate__fadeInUp">
           <div class="card-body position-relative">
-            <h5 class="card-title text-primary">{{ product.name }}</h5>
+            <h5 class="card-title text-primary d-flex align-items-center gap-2"><i class="bi bi-bag"></i>{{ product.name }}</h5>
             <p class="card-text mb-1 text-muted">ID: {{ product.productID }}</p>
             <p class="card-text mb-1">Price: <span class="text-success fw-bold">{{ product.price | currency : 'INR' }}</span></p>
             <p class="card-text mb-1">
@@ -23,20 +31,17 @@
             <p class="card-text fst-italic mt-3">{{ product.description }}</p>
 
             <div class="d-flex justify-content-between align-items-center mt-3">
-              <button *ngIf="isAdmin()" class="btn btn-warning btn-sm" (click)="openEditForm(product)">
+              <button *ngIf="isAdmin()" class="btn btn-warning btn-sm d-inline-flex align-items-center gap-1" (click)="openEditForm(product)">
                 <i class="bi bi-pencil-square"></i> Edit
               </button>
-              <button class="btn btn-success btn-sm" (click)="orderProduct(product)">
+              <button class="btn btn-success btn-sm d-inline-flex align-items-center gap-1" (click)="orderProduct(product)">
                 <i class="bi bi-cart-plus"></i> Order
               </button>
             </div>
             
             <div class="position-absolute top-0 end-0 p-2" *ngIf="isAdmin()">
               <button class="btn btn-danger btn-sm rounded-circle shadow-sm" (click)="deleteProduct(product.productID)">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
-                  <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6a.5.5 0 0 0-.5-.5z"/>
-                  <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1zM4.118 4H11.882L12 4.059V13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.059zM2.5 3a.5.5 0 0 0-.5.5v.5h11v-.5a.5.5 0 0 0-.5-.5H9.428l-1.34-1.34a.5.5 0 0 0-.707 0L6.572 2H2.5z"/>
-                </svg>
+                <i class="bi bi-trash"></i>
               </button>
             </div>
           </div>
@@ -48,17 +53,17 @@
   </div>
 
   @if (productsError()) {
-    <div class="alert alert-danger text-center mt-4">
+    <div class="alert alert-danger text-center mt-4 animate__animated animate__fadeInDown">
       {{ productsError() }}
     </div>
   }
 
   @if (showAddProductForm()) {
-    <div class="modal d-block" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.5);">
+    <div class="modal d-block animate__animated animate__fadeIn" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.5);">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Add New Product</h5>
+            <h5 class="modal-title d-flex align-items-center gap-2"><i class="bi bi-plus-circle"></i> Add New Product</h5>
             <button type="button" class="btn-close" aria-label="Close" (click)="showAddProductForm.set(false)"></button>
           </div>
           <div class="modal-body">
@@ -125,11 +130,11 @@
   }
 
   @if (showEditProductForm()) {
-    <div class="modal d-block" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.5);">
+    <div class="modal d-block animate__animated animate__fadeIn" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.5);">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Edit Product</h5>
+            <h5 class="modal-title d-flex align-items-center gap-2"><i class="bi bi-pencil-square"></i> Edit Product</h5>
             <button type="button" class="btn-close" aria-label="Close" (click)="showEditProductForm.set(false)"></button>
           </div>
           <div class="modal-body">
@@ -185,12 +190,12 @@
   }
 
   @if (showSuccessPopup()) {
-    <div class="modal d-block" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.5); z-index: 2000;">
+    <div class="modal d-block animate__animated animate__fadeIn" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.5); z-index: 2000;">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content text-center">
           <div class="modal-body py-5">
-            <span class="text-success fs-4 fw-bold">
-              <i class="bi bi-check-circle-fill me-2"></i>
+            <span class="text-success fs-4 fw-bold d-inline-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill"></i>
               {{ successPopupMessage() }}
             </span>
           </div>

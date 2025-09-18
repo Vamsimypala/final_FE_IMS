@@ -20,7 +20,11 @@ export class ProductService {
   // Using API Gateway
   private apiUrl = '/api/product';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    if (typeof window !== 'undefined' && window.location.hostname === 'localhost' && window.location.port === '4200') {
+      this.apiUrl = 'http://localhost:1016/api/product';
+    }
+  }
 
   getProducts(): Observable<Product[]> {
     const getUrl = "viewAllAvailable";
@@ -30,19 +34,16 @@ export class ProductService {
   deleteProduct(id: number): Observable<string> {
     const del = "deleteById";
     const deleteUrl = `${this.apiUrl}/${del}/${id}`;
-    // Specify the response type as 'text'
     return this.http.delete(deleteUrl, { responseType: 'text' });
   }
 
   addProduct(product: Product): Observable<string> {
     const addUrl = "add";
-    // Specify the response type as 'text' for the POST request
     return this.http.post(`${this.apiUrl}/${addUrl}`, product, { responseType: 'text' });
   }
 
   updateProduct(product: Product): Observable<string> {
     const updateUrl = "update";
-    // Send a PUT request with the updated product data
     return this.http.put(`${this.apiUrl}/${updateUrl}`, product, { responseType: 'text' });
   }
 }

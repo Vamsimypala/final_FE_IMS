@@ -10,6 +10,7 @@ export const authGuard = () => {
     return true;
   }
 
+  console.log('Auth guard: User not logged in or token expired, redirecting to login');
   router.navigate(['/login']);
   return false;
 };
@@ -23,8 +24,10 @@ export const adminGuard = () => {
   }
 
   if (authService.isLoggedIn()) {
+    console.log('Admin guard: User logged in but not admin, redirecting to products');
     router.navigate(['/products']);
   } else {
+    console.log('Admin guard: User not logged in or token expired, redirecting to login');
     router.navigate(['/login']);
   }
   return false;
@@ -38,6 +41,7 @@ export const userGuard = () => {
     return true;
   }
 
+  console.log('User guard: User not logged in or token expired, redirecting to login');
   router.navigate(['/login']);
   return false;
 };

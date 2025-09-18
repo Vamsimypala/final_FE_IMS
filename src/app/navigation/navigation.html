@@ -1,14 +1,23 @@
-<nav class="navbar">
-  <div class="nav-brand">
-    <h2>IMS Analytics</h2>
-  </div>
-  <div class="nav-actions">
-    <button class="logout-btn" (click)="logout()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M16 13v-2H7V8l-5 4 5 4v-3z"/>
-        <path d="M20 3h-9c-1.103 0-2 .897-2 2v4h2V5h9v14h-9v-4H9v4c0 1.103.897 2 2 2h9c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2z"/>
-      </svg>
-      Logout
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm animate__animated animate__fadeInDown">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="javascript:void(0)">
+      <i class="bi bi-box-seam-fill"></i>
+      <span>IMS Analytics</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
     </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Add additional nav links here if desired -->
+      </ul>
+      <div class="d-flex">
+        <button class="btn btn-outline-light d-inline-flex align-items-center gap-2" (click)="logout()">
+          <i class="bi bi-box-arrow-right"></i>
+          Logout
+        </button>
+      </div>
+    </div>
   </div>
 </nav>

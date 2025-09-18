@@ -1,16 +1,20 @@
 <app-role-nav></app-role-nav>
 <div class="stock-management-wrapper">
-  <div class="container-fluid">
+  <div class="container-fluid animate__animated animate__fadeIn">
     <!-- Header Section -->
-    <div class="header-section">
-      <h1><i class="fas fa-warehouse"></i> Professional Stock Management</h1>
-      <p>Manage your inventory with precision and efficiency</p>
+    <div class="card shadow-sm mb-4 animate__animated animate__fadeInDown">
+      <div class="card-header gradient-primary text-white">
+        <div class="d-flex flex-column align-items-center text-center">
+          <h4 class="m-0 d-inline-flex align-items-center gap-2"><i class="fas fa-warehouse"></i> Professional Stock Management</h4>
+          <small class="text-white-50">Manage your inventory with precision and efficiency</small>
+        </div>
+      </div>
     </div>
 
     <!-- Alert Messages -->
     <div class="row" *ngIf="message">
       <div class="col-12">
-        <div class="alert-message" 
+        <div class="alert-message animate__animated animate__fadeInDown" 
              [ngClass]="{'alert-success': messageType === 'success', 'alert-error': messageType === 'error'}">
           <div class="alert-content">
             <i class="fas" [ngClass]="{'fa-check-circle': messageType === 'success', 'fa-exclamation-circle': messageType === 'error'}"></i>
@@ -30,8 +34,9 @@
         <div class="management-panel">
           <!-- Search Section -->
           <div class="search-card">
-            <div class="card-header">
-              <h3><i class="fas fa-search"></i> Product Search</h3>
+            <div class="card-header d-flex align-items-center gap-2">
+              <i class="fas fa-search"></i>
+              <h3 class="m-0 h6"> Product Search</h3>
             </div>
             <div class="card-body">
               <div class="search-form">
@@ -48,10 +53,10 @@
                   <button 
                     (click)="searchStock()" 
                     [disabled]="loading || !productId"
-                    class="btn btn-primary"
+                    class="btn btn-primary d-inline-flex align-items-center gap-2"
                   >
                     <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
-                    <i class="fas fa-search me-1" *ngIf="!loading"></i>
+                    <i class="fas fa-search"></i>
                     {{ loading ? 'Searching...' : 'Search' }}
                   </button>
                 </div>
@@ -60,9 +65,10 @@
           </div>
 
           <!-- Product Information -->
-          <div *ngIf="currentStock" class="product-info-card">
-            <div class="card-header">
-              <h3><i class="fas fa-box"></i> Product Details</h3>
+          <div *ngIf="currentStock" class="product-info-card animate__animated animate__fadeInUp">
+            <div class="card-header d-flex align-items-center gap-2">
+              <i class="fas fa-box"></i>
+              <h3 class="m-0 h6"> Product Details</h3>
             </div>
             <div class="card-body">
               <div class="product-details">
@@ -109,9 +115,10 @@
           </div>
 
           <!-- Stock Control Panel -->
-          <div *ngIf="currentStock" class="control-panel">
-            <div class="card-header">
-              <h3><i class="fas fa-sliders-h"></i> Stock Control</h3>
+          <div *ngIf="currentStock" class="control-panel animate__animated animate__fadeInUp">
+            <div class="card-header d-flex align-items-center gap-2">
+              <i class="fas fa-sliders-h"></i>
+              <h3 class="m-0 h6"> Stock Control</h3>
             </div>
             <div class="card-body">
               <div class="quantity-input-section">
@@ -130,19 +137,19 @@
                 <button 
                   (click)="increaseStock()" 
                   [disabled]="loading || !amount || amount <= 0"
-                  class="btn btn-increase"
+                  class="btn btn-increase d-inline-flex align-items-center gap-2"
                 >
                   <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
-                  <i class="fas fa-plus me-2" *ngIf="!loading"></i>
+                  <i class="fas fa-plus"></i>
                   Increase Stock
                 </button>
                 <button 
                   (click)="decreaseStock()" 
                   [disabled]="loading || !amount || amount <= 0 || currentStock.quantity < amount"
-                  class="btn btn-decrease"
+                  class="btn btn-decrease d-inline-flex align-items-center gap-2"
                 >
                   <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
-                  <i class="fas fa-minus me-2" *ngIf="!loading"></i>
+                  <i class="fas fa-minus"></i>
                   Decrease Stock
                 </button>
               </div>
@@ -158,9 +165,9 @@
 
       <!-- Right Column: Low Stock Alerts -->
       <div class="col-lg-4 col-md-12">
-        <div class="alerts-panel sticky-alerts">
-          <div class="card-header">
-            <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+        <div class="alerts-panel sticky-alerts animate__animated animate__fadeInUp">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h3 class="m-0 h6 d-flex align-items-center gap-2"><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
             <button (click)="loadLowStockItems()" class="btn btn-refresh" [disabled]="loading">
               <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
             </button>

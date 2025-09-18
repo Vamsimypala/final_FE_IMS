@@ -1,5 +1,5 @@
-<div class="login-container">
-  <div class="login-card">
+<div class="login-container animate__animated animate__fadeIn">
+  <div class="login-card shadow-lg">
     <div class="card-header">
       <h3>
         <i class="fas fa-box-open me-2"></i>
@@ -11,7 +11,7 @@
     <div class="card-body">
       <!-- Message Display -->
       <div *ngIf="message" 
-           class="alert alert-dismissible fade show" 
+           class="alert alert-dismissible fade show animate__animated animate__fadeInDown" 
            [ngClass]="{
              'alert-danger': message.toLowerCase().includes('error') || 
                           message.toLowerCase().includes('failed') || 
@@ -78,9 +78,7 @@
               <i class="fas fa-lock"></i>
               Password
             </label>
-            <a href="#" class="text-muted small" tabindex="-1">
-              <i class="fas fa-question-circle me-1"></i>Forgot password?
-            </a>
+            
           </div>
           <div class="input-group">
             <span class="input-group-text">
@@ -110,7 +108,7 @@
 
         <div class="d-grid gap-2 mb-4">
           <button type="submit" 
-                  class="btn btn-primary btn-login" 
+                  class="btn btn-primary btn-login animate__animated animate__pulse" 
                   [disabled]="loginForm.form.invalid || isLoading"
                   [ngClass]="{'loading': isLoading}">
             <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
@@ -134,17 +132,8 @@
       </form>
     </div>
     
-    <div class="card-footer bg-light text-center py-3">
-      <small class="text-muted">
-        <i class="fas fa-shield-alt me-1"></i>
-        Secure & Encrypted Connection
-      </small>
-    </div>
+   
   </div>
   
-  <div class="text-center mt-4 position-absolute bottom-0 start-0 end-0 mb-3">
-    <small class="text-muted">
-      &copy; {{ currentYear }} Inventory Management System. All rights reserved.
-    </small>
-  </div>
+
 </div>

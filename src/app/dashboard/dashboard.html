@@ -1,151 +1,178 @@
 <app-role-nav></app-role-nav>
-<div class="dashboard-container">
-  <header class="dashboard-header">
-    <h1><i class="icon-dashboard"></i>Inventory Management Dashboard</h1>
-    <div class="loading-indicator" *ngIf="loading">
-      <div class="spinner"></div>
-      <span>Loading...</span>
-    </div>
-  </header>
-
-  <div class="dashboard-layout">
-    <!-- Left Section: Charts -->
-    <div class="charts-section">
-      <!-- Overall Stock Pie Chart -->
-      <div class="card chart-card">
-        <div class="card-header">
-          <h3><i class="icon-pie-chart"></i>Overall Stock Distribution</h3>
-        </div>
-        <div class="chart-container pie-chart">
-          <canvas id="stockChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Low Stock Pie Chart -->
-      <div class="card chart-card">
-        <div class="card-header">
-          <h3><i class="icon-alert"></i>Low Stock Alert</h3>
-        </div>
-        <div class="chart-container pie-chart">
-          <canvas id="lowStockChart"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Section: Quantity Boxes -->
-    <div class="stats-section">
-      <!-- Summary Stats -->
-      <div class="stats-grid">
-        <div class="stat-box total-products">
-          <div class="stat-icon">📦</div>
-          <div class="stat-content">
-            <div class="stat-value">{{ allStocks.length }}</div>
-            <div class="stat-label">Total Products</div>
-          </div>
-        </div>
-
-        <div class="stat-box low-stock">
-          <div class="stat-icon">⚠️</div>
-          <div class="stat-content">
-            <div class="stat-value">{{ lowStocks.length }}</div>
-            <div class="stat-label">Low Stock Items</div>
-          </div>
-        </div>
-
-        <div class="stat-box total-quantity">
-          <div class="stat-icon">📊</div>
-          <div class="stat-content">
-            <div class="stat-value">{{ getTotalQuantity() }}</div>
-            <div class="stat-label">Total Quantity</div>
-          </div>
-        </div>
-
-        <div class="stat-box avg-stock">
-          <div class="stat-icon">📈</div>
-          <div class="stat-content">
-            <div class="stat-value">{{ getAverageStock() }}</div>
-            <div class="stat-label">Avg Stock Level</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stock Items List -->
-      <div class="card stock-list-card">
-        <div class="card-header">
-          <h3><i class="icon-list"></i>Stock Quantities</h3>
-        </div>
-        <div class="stock-items-container">
-          <div *ngFor="let stock of allStocks; trackBy: trackByProductId" 
-               class="stock-item" 
-               [class.low-stock-item]="isLowStock(stock)">
-            <div class="item-info">
-              <span class="item-name">{{ stock.name }}</span>
-              <span class="item-id">#{{ stock.productID }}</span>
-            </div>
-            <div class="quantity-display" [class.low-quantity]="isLowStock(stock)">
-              {{ stock.quantity }}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Low Stock Details -->
-      <div class="card alert-card" *ngIf="lowStocks.length > 0">
-        <div class="card-header">
-          <h3><i class="icon-warning"></i>Items Requiring Attention</h3>
-        </div>
-        <div class="alert-items">
-          <div *ngFor="let stock of lowStocks" class="alert-item">
-            <div class="alert-info">
-              <span class="alert-name">{{ stock.name }}</span>
-              <span class="alert-id">#{{ stock.productID }}</span>
-            </div>
-            <div class="alert-quantity">{{ stock.quantity }} left</div>
-          </div>
-        </div>
+<div class="container-fluid py-4 animate__animated animate__fadeIn">
+  <div class="card shadow-sm mb-4 animate__animated animate__fadeInDown">
+    <div class="card-header gradient-primary text-white">
+      <div class="d-flex flex-column align-items-center text-center">
+        <h4 class="m-0 d-inline-flex align-items-center gap-2">
+          <i class="bi bi-speedometer2"></i>
+          Analytics Dashboard
+        </h4>
+        <small class="text-white-50">Insights and reports</small>
       </div>
     </div>
   </div>
 
-  <!-- Bottom Section: Reports -->
-  <div class="reports-section">
-    <!-- Order Reports -->
-    <div class="card report-card">
-      <div class="card-header">
-        <h3><i class="icon-orders"></i>Order Reports</h3>
-        <div class="date-filters">
-          <input type="date" [(ngModel)]="orderStartDate" class="date-input" 
-                 placeholder="Start Date">
-          <input type="date" [(ngModel)]="orderEndDate" class="date-input" 
-                 placeholder="End Date">
-          <button (click)="loadOrderReports()" class="btn btn-primary" 
-                  [disabled]="!orderStartDate || !orderEndDate">
-            🔍 Load Reports
-          </button>
+  <div class="d-flex align-items-center gap-2 mb-3" *ngIf="loading">
+    <div class="spinner-border spinner-border-sm" role="status"></div>
+    <span class="text-muted">Loading...</span>
+  </div>
+
+  <div class="row g-4">
+    <!-- Charts -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-4 animate__animated animate__fadeInUp anim-delay-1">
+        <div class="card-header d-flex align-items-center gap-2 gradient-primary text-white">
+          <i class="bi bi-pie-chart-fill"></i>
+          <h3 class="h6 m-0">Overall Stock Distribution</h3>
+        </div>
+        <div class="card-body">
+          <div class="d-flex justify-content-center align-items-center" style="min-height: 320px;">
+            <div class="ratio ratio-1x1" style="max-width: 420px; width: 100%;">
+              <canvas id="stockChart"></canvas>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="chart-container bar-chart">
-        <canvas id="orderChart"></canvas>
+
+      <div class="card shadow-sm animate__animated animate__fadeInUp anim-delay-2">
+        <div class="card-header d-flex align-items-center gap-2 gradient-primary text-white">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <h3 class="h6 m-0">Low Stock Alert</h3>
+        </div>
+        <div class="card-body">
+          <div class="d-flex justify-content-center align-items-center" style="min-height: 320px;">
+            <div class="ratio ratio-1x1" style="max-width: 420px; width: 100%;">
+              <canvas id="lowStockChart"></canvas>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Supplier Reports -->
-    <div class="card report-card">
-      <div class="card-header">
-        <h3><i class="icon-suppliers"></i>Supplier Activity</h3>
-        <div class="date-filters">
-          <input type="datetime-local" [(ngModel)]="supplierStartDate" class="date-input" 
-                 placeholder="Start Date & Time">
-          <input type="datetime-local" [(ngModel)]="supplierEndDate" class="date-input" 
-                 placeholder="End Date & Time">
-          <button (click)="loadSupplierReports()" class="btn btn-primary" 
-                  [disabled]="!supplierStartDate || !supplierEndDate">
-            🔍 Load Reports
-          </button>
+    <!-- Stats + Lists -->
+    <div class="col-lg-4">
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <div class="card text-center shadow-sm animate__animated animate__zoomIn anim-delay-1">
+            <div class="card-body">
+              <div class="text-primary fs-4"><i class="bi bi-box-seam"></i></div>
+              <div class="fw-bold fs-5">{{ allStocks.length }}</div>
+              <div class="text-muted small">Total Products</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card text-center shadow-sm animate__animated animate__zoomIn anim-delay-2">
+            <div class="card-body">
+              <div class="text-warning fs-4"><i class="bi bi-exclamation-circle"></i></div>
+              <div class="fw-bold fs-5">{{ lowStocks.length }}</div>
+              <div class="text-muted small">Low Stock Items</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card text-center shadow-sm animate__animated animate__zoomIn anim-delay-3">
+            <div class="card-body">
+              <div class="text-success fs-4"><i class="bi bi-graph-up"></i></div>
+              <div class="fw-bold fs-5">{{ getTotalQuantity() }}</div>
+              <div class="text-muted small">Total Quantity</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card text-center shadow-sm animate__animated animate__zoomIn anim-delay-4">
+            <div class="card-body">
+              <div class="text-info fs-4"><i class="bi bi-bar-chart-line"></i></div>
+              <div class="fw-bold fs-5">{{ getAverageStock() }}</div>
+              <div class="text-muted small">Avg Stock Level</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="chart-container bar-chart">
-        <canvas id="supplierChart"></canvas>
+
+      <div class="card shadow-sm animate__animated animate__fadeInUp anim-delay-2">
+        <div class="card-header d-flex align-items-center gap-2 gradient-primary text-white">
+          <i class="bi bi-list-check"></i>
+          <h3 class="h6 m-0">Stock Quantities</h3>
+        </div>
+        <div class="scroll-vertical list-group list-group-flush">
+          <div *ngFor="let stock of allStocks; trackBy: trackByProductId" 
+               class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <span class="fw-semibold">{{ stock.name }}</span>
+              <span class="text-muted small ms-2">#{{ stock.productID }}</span>
+            </div>
+            <span class="badge" [ngClass]="{
+              'bg-danger': isLowStock(stock),
+              'bg-success': !isLowStock(stock)
+            }">{{ stock.quantity }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mt-4 animate__animated animate__fadeInUp anim-delay-3" *ngIf="lowStocks.length > 0">
+        <div class="card-header d-flex align-items-center gap-2 gradient-primary text-white">
+          <i class="bi bi-exclamation-octagon-fill"></i>
+          <h3 class="h6 m-0">Items Requiring Attention</h3>
+        </div>
+        <ul class="scroll-vertical list-group list-group-flush">
+          <li *ngFor="let stock of lowStocks" class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <span class="fw-semibold">{{ stock.name }}</span>
+              <span class="text-muted small ms-2">#{{ stock.productID }}</span>
+            </div>
+            <span class="badge bg-danger">{{ stock.quantity }} left</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reports -->
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="card shadow-sm animate__animated animate__fadeInUp anim-delay-2">
+        <div class="card-header d-flex justify-content-between align-items-center gradient-primary text-white">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-receipt"></i>
+            <h3 class="h6 m-0">Order Reports</h3>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <input type="date" [(ngModel)]="orderStartDate" class="form-control form-control-sm" placeholder="Start Date">
+            <input type="date" [(ngModel)]="orderEndDate" class="form-control form-control-sm" placeholder="End Date">
+            <button (click)="loadOrderReports()" class="btn btn-sm btn-light text-primary fw-semibold" [disabled]="!orderStartDate || !orderEndDate">
+              <i class="bi bi-search"></i> Load
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ratio ratio-16x9">
+            <canvas id="orderChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm animate__animated animate__fadeInUp anim-delay-3">
+        <div class="card-header d-flex justify-content-between align-items-center gradient-primary text-white">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-people"></i>
+            <h3 class="h6 m-0">Supplier Activity</h3>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <input type="datetime-local" [(ngModel)]="supplierStartDate" class="form-control form-control-sm" placeholder="Start">
+            <input type="datetime-local" [(ngModel)]="supplierEndDate" class="form-control form-control-sm" placeholder="End">
+            <button (click)="loadSupplierReports()" class="btn btn-sm btn-light text-primary fw-semibold" [disabled]="!supplierStartDate || !supplierEndDate">
+              <i class="bi bi-search"></i> Load
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ratio ratio-16x9">
+            <canvas id="supplierChart"></canvas>
+          </div>
+        </div>
       </div>
     </div>
   </div>

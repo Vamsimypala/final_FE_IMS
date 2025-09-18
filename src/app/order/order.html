@@ -1,40 +1,44 @@
 <app-role-nav></app-role-nav>
 
-<div class="container-fluid">
+<div class="container-fluid animate__animated animate__fadeIn">
+  <div class="card shadow-sm mb-4 animate__animated animate__fadeInDown">
+    <div class="card-header gradient-primary text-white">
+      <div class="d-flex flex-column align-items-center text-center">
+        <h4 class="m-0 d-inline-flex align-items-center gap-2"><i class="bi bi-bag-check"></i> Order Management</h4>
+        <small class="text-white-50">Create, search, update and view orders</small>
+      </div>
+    </div>
+  </div>
   <div class="row">
     <div class="col-12">
-      <div class="card">
-        <div class="card-header">
-          <h4 class="card-title mb-0">Order Management</h4>
-          <small class="text-muted">Role: {{ userRole }}</small>
-        </div>
+      <div class="card shadow-sm">
         <div class="card-body">
           <!-- Navigation Tabs -->
           <ul class="nav nav-tabs mb-4">
             <li class="nav-item">
               <a class="nav-link" [class.active]="activeTab === 'create'" (click)="setActiveTab('create')" href="javascript:void(0)">
-                Create Order
+                <i class="bi bi-plus-circle"></i> Create Order
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link" [class.active]="activeTab === 'search'" (click)="setActiveTab('search')" href="javascript:void(0)">
-                Search Orders
+                <i class="bi bi-search"></i> Search Orders
               </a>
             </li>
             <li class="nav-item" *ngIf="canUpdateStatus()">
               <a class="nav-link" [class.active]="activeTab === 'update'" (click)="setActiveTab('update')" href="javascript:void(0)">
-                Update Status
+                <i class="bi bi-arrow-repeat"></i> Update Status
               </a>
             </li>
             <li class="nav-item" *ngIf="canViewAllOrders()">
               <a class="nav-link" [class.active]="activeTab === 'viewOrders'" (click)="setActiveTab('viewOrders')" href="javascript:void(0)">
-                View All Orders
+                <i class="bi bi-list-ul"></i> View All Orders
               </a>
             </li>
           </ul>
 
           <!-- Message Display -->
-          <div *ngIf="message" [class]="messageClass" role="alert">
+          <div *ngIf="message" [class]="messageClass" role="alert" class="animate__animated animate__fadeInDown">
             <strong>{{ message }}</strong>
             <button type="button" class="btn-close" (click)="clearMessage()"></button>
           </div>
@@ -42,7 +46,7 @@
 
           <!-- Create Order Tab -->
           <div *ngIf="activeTab === 'create'" class="tab-content">
-            <h5>Create New Order</h5>
+            <h5 class="d-flex align-items-center gap-2"><i class="bi bi-plus-circle"></i> Create New Order</h5>
             <div *ngIf="selectedProductName" class="alert alert-info mb-3">
               <strong>Selected Product:</strong> {{ selectedProductName }} (ID: {{ newProduct.productId }})
             </div>
@@ -63,9 +67,9 @@
                   </div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" [disabled]="createForm.form.invalid || isLoading">
+              <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2" [disabled]="createForm.form.invalid || isLoading">
                 <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                Create Order
+                <i class="bi bi-check2"></i> Create Order
               </button>
             </form>
           </div>
@@ -75,9 +79,10 @@
             <div class="row">
               <!-- Search by Order ID -->
               <div class="col-md-6">
-                <div class="card">
-                  <div class="card-header">
-                    <h6>Search by Order ID</h6>
+                <div class="card shadow-sm">
+                  <div class="card-header d-flex align-items-center gap-2">
+                    <i class="bi bi-hash"></i>
+                    <h6 class="m-0">Search by Order ID</h6>
                   </div>
                   <div class="card-body">
                     <div class="mb-3">
@@ -85,9 +90,9 @@
                       <input type="number" class="form-control" id="searchOrderId" 
                              [(ngModel)]="searchOrderId" min="1">
                     </div>
-                    <button type="button" class="btn btn-primary" (click)="searchOrderById()" [disabled]="isLoading">
+                    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="searchOrderById()" [disabled]="isLoading">
                       <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                      Search
+                      <i class="bi bi-search"></i> Search
                     </button>
                   </div>
                 </div>
@@ -95,9 +100,10 @@
 
               <!-- Search by Customer ID - Admin Only -->
               <div class="col-md-6" *ngIf="canSearchByCustomerId()">
-                <div class="card">
-                  <div class="card-header">
-                    <h6>Search by Customer ID <span class="badge bg-warning">Admin Only</span></h6>
+                <div class="card shadow-sm">
+                  <div class="card-header d-flex align-items-center gap-2">
+                    <i class="bi bi-person-badge"></i>
+                    <h6 class="m-0">Search by Customer ID <span class="badge bg-warning">Admin Only</span></h6>
                   </div>
                   <div class="card-body">
                     <div class="mb-3">
@@ -105,9 +111,9 @@
                       <input type="number" class="form-control" id="searchCustomerId" 
                              [(ngModel)]="searchCustomerId" min="1">
                     </div>
-                    <button type="button" class="btn btn-primary" (click)="searchOrdersByCustomerId()" [disabled]="isLoading">
+                    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="searchOrdersByCustomerId()" [disabled]="isLoading">
                       <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                      Search
+                      <i class="bi bi-search"></i> Search
                     </button>
                   </div>
                 </div>
@@ -115,7 +121,7 @@
             </div>
 
             <!-- Single Order Result -->
-            <div *ngIf="selectedOrder" class="mt-4">
+            <div *ngIf="selectedOrder" class="mt-4 animate__animated animate__fadeInUp">
               <h6>Order Details</h6>
               <div class="table-responsive">
                 <table class="table table-bordered">
@@ -150,7 +156,7 @@
             </div>
 
             <!-- Multiple Orders Result -->
-            <div *ngIf="orders.length > 0" class="mt-4">
+            <div *ngIf="orders.length > 0" class="mt-4 animate__animated animate__fadeInUp">
               <h6>Orders List</h6>
               <div class="table-responsive">
                 <table class="table table-striped">
@@ -187,7 +193,7 @@
 
           <!-- Update Status Tab - Admin Only -->
           <div *ngIf="activeTab === 'update' && canUpdateStatus()" class="tab-content">
-            <h5>Update Order Status <span class="badge bg-warning">Admin Only</span></h5>
+            <h5 class="d-flex align-items-center gap-2"><i class="bi bi-arrow-repeat"></i> Update Order Status <span class="badge bg-warning ms-2">Admin Only</span></h5>
             <form (ngSubmit)="updateOrderStatus()" #updateForm="ngForm">
               <div class="row">
                 <div class="col-md-6">
@@ -211,9 +217,9 @@
                   </div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-warning" [disabled]="updateForm.form.invalid || isLoading">
+              <button type="submit" class="btn btn-warning d-inline-flex align-items-center gap-2" [disabled]="updateForm.form.invalid || isLoading">
                 <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                Update Status
+                <i class="bi bi-check2"></i> Update Status
               </button>
             </form>
           </div>
@@ -221,15 +227,15 @@
           <!-- View All Orders Tab - Admin Only -->
           <div *ngIf="activeTab === 'viewOrders' && canViewAllOrders()" class="tab-content">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5>All Orders <span class="badge bg-warning">Admin Only</span></h5>
-              <button type="button" class="btn btn-primary" (click)="loadAllOrders()" [disabled]="isLoading">
+              <h5 class="d-flex align-items center gap-2"><i class="bi bi-list-ul"></i> All Orders <span class="badge bg-warning ms-2">Admin Only</span></h5>
+              <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="loadAllOrders()" [disabled]="isLoading">
                 <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                Load Orders
+                <i class="bi bi-download"></i> Load Orders
               </button>
             </div>
 
             <!-- All Orders Results -->
-            <div *ngIf="allOrders.length > 0" class="mt-4">
+            <div *ngIf="allOrders.length > 0" class="mt-4 animate__animated animate__fadeInUp">
               <div class="table-responsive">
                 <table class="table table-striped">
                   <thead>

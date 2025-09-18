@@ -9,9 +9,14 @@ import { StockDTO, OverAllStock } from '../models/stock.model';
   providedIn: 'root'
 })
 export class AnalyticsService {
-  private baseUrl = '/api/report';
+  private baseUrl = 'http://localhost:1016/api/report';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    // Use direct gateway URL in local dev to avoid proxy issues returning index.html
+    if (typeof window !== 'undefined' && window.location.hostname === 'localhost' && window.location.port === '4200') {
+      this.baseUrl = 'http://localhost:1016/api/report';
+    }
+  }
 
   getOrderReportsByDate(startDate: string, endDate: string): Observable<OrderReportSent[]> {
     const url = `${this.baseUrl}/getByDate/order/${startDate}/${endDate}`;

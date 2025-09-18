@@ -112,7 +112,32 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('authToken');
-    return !!token;
+    if (!token) {
+      return false;
+    }
+    
+    // Check if token is expired
+    if (this.isTokenExpired(token)) {
+      this.logout();
+      return false;
+    }
+    
+    return true;
+  }
+
+  private isTokenExpired(token: string): boolean {
+    try {
+      const payload = this.decodeToken(token);
+      if (!payload || !payload.exp) {
+        return true;
+      }
+      
+      const currentTime = Math.floor(Date.now() / 1000);
+      return payload.exp < currentTime;
+    } catch (error) {
+      console.error('Error checking token expiration:', error);
+      return true;
+    }
   }
 
   logout(): void {

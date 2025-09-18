@@ -21,6 +21,10 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Theme Palette (2-3 main colors) */
+  --theme-primary: #2563eb;
+  --theme-accent: #0ea5e9;
+  --theme-warm: #f59e0b;
 }
 
 * {
@@ -259,3 +263,19 @@ body {
     padding: 0.5rem;
   }
 }
+
+/* THEME ADDITIONS */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
+}
+
+.scroll-vertical {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Subtle animation delays to stagger items */
+.anim-delay-1 { animation-delay: 0.05s; }
+.anim-delay-2 { animation-delay: 0.15s; }
+.anim-delay-3 { animation-delay: 0.25s; }
+.anim-delay-4 { animation-delay: 0.35s; }
